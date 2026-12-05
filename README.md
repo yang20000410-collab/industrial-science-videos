@@ -21,7 +21,21 @@
 
 ## 制片流程
 
-一核建模（CadQuery）· 双擎渲染（Three.js + Blender）· Remotion 图板 · 模态拟音 · 广播级终混。完整方法论见 [`docs/工业视频多机并行制片SOP与避坑指南.md`](docs/工业视频多机并行制片SOP与避坑指南.md)：EP01~EP16 全周期实战，28 个真实报错与根治代码。
+一条视频从选题到出厂，走九步，全程由 Colab 上的 Agent 跑完：
+
+![制片工作流](assets/workflow.png)
+
+1. **选题与分镜** — 定主题、写分镜，11 帧零延迟秒弹。
+2. **一核建模** — CadQuery 2.8 以 OpenCascade B-Rep 内核做参数化精密建模，导出 .step / .glb / .stl。
+3. **防穿模审计** — python-fcl 做零穿模审计，严禁用渲染器手搓几何体。
+4. **渲染分流** — 按题材选引擎：80% 机构 / 模具 / 结构设计类走 Three.js 实时硬边插画，20% 表面处理 / 微观光学 / 热工熔池类走 Blender Cycles 物理光追。
+5. **2D 图板叠层** — Remotion 4.x + pycairo 叠加 2D 工程图板：大字引线、公式卡、数据面板。
+6. **配音对齐** — Edge-TTS 双语配音，Faster-Whisper 做词级时间戳对齐。
+7. **模态拟音** — v3_sfx_engine 模态拟音，叮叮当当，音画同源。
+8. **终混压制** — Pedalboard + pyloudnorm 终混到 -14 LUFS，FFmpeg NVENC 恒定 60fps 压制。
+9. **出厂母带** — 4K60 / 1080p60，BT.709，抗平台二压。
+
+完整方法论见 [`docs/工业视频多机并行制片SOP与避坑指南.md`](docs/工业视频多机并行制片SOP与避坑指南.md)：EP01~EP16 全周期实战，28 个真实报错与根治代码。
 
 ## 仓库结构
 
