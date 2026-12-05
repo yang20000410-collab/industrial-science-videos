@@ -1,0 +1,18 @@
+# Industrial science video pipeline — Python dependencies
+# Exact runtime environments are the prebuilt images in Drive envs/*.tar.zst
+# (cq_env, remotion_env, tts_env, blender, fc_env, b123d_env, manim_env).
+# This file declares the packages so the workflow can be rebuilt elsewhere.
+# Versions are pinned only where the SOP states them; the rest follow the env images.
+cadquery==2.8
+trimesh
+python-fcl
+pycairo
+numpy
+scipy
+edge-tts
+faster-whisper
+pedalboard
+pyloudnorm
+soundfile
+# System tools (not pip packages): Blender 4.2.3 LTS (Colab auto-upgrades to 4.5.9 LTS),
+# FFmpeg with NVENC. Manim / build123d / FreeCAD are used in some episodes via their env images.

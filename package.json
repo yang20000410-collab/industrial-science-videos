@@ -1,0 +1,15 @@
+{
+  "name": "industrial-science-videos-remotion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Three.js / Remotion rendering side of the industrial science video pipeline (see SOP in docs/).",
+  "engines": { "node": "20" },
+  "dependencies": {
+    "@remotion/cli": "^4",
+    "remotion": "^4",
+    "three": "*",
+    "@react-three/fiber": "*",
+    "react": "^18",
+    "react-dom": "^18"
+  }
+}
